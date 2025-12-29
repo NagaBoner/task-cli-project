@@ -28,6 +28,16 @@ func writeJson(tasks []task) {
 	_ = os.WriteFile("../data.json", dataJson, 0644)
 }
 
+func findID(tasks []task, id int) int {
+	index := -1
+	for i := range len(tasks) {
+		if tasks[i].Id == id {
+			index = i
+		}
+	}
+	return index
+}
+
 func Add(desc string) {
 	tasks := convertJson()
 	id := 1
@@ -53,12 +63,8 @@ func Add(desc string) {
 
 func Update(id int, desc string) {
 	tasks := convertJson()
-	index := -1
-	for i := range len(tasks) {
-		if tasks[i].Id == id {
-			index = i
-		}
-	}
+	index := findID(tasks, id)
+
 	if index != -1 {
 		tasks[index].Desc = desc
 		writeJson(tasks)
@@ -70,17 +76,26 @@ func Update(id int, desc string) {
 
 func Delete(id int) {
 	tasks := convertJson()
-	index := -1
-	for i := range len(tasks) {
-		if tasks[i].Id == id {
-			index = i
-		}
-	}
+	index := findID(tasks, id)
+
 	if index != -1 {
 		tasks[index] = tasks[len(tasks) - 1]
 		tasks = tasks[:len(tasks) - 1]
 		writeJson(tasks)
 		fmt.Printf("Task (ID: %v) has been deleted\n", id)
+	} else {
+		fmt.Printf("There is no task with ID: %v\n", id)
+	}
+}
+
+func UpdateStatus(id int, status string) {
+	tasks := convertJson()
+	index := findID(tasks, id)
+
+	if index != -1 {
+		tasks[index].Status = status
+		writeJson(tasks)
+		fmt.Printf("Task (ID: %v) has been updated\n", id)
 	} else {
 		fmt.Printf("There is no task with ID: %v\n", id)
 	}
