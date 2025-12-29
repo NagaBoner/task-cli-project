@@ -53,16 +53,34 @@ func Add(desc string) {
 
 func Update(id int, desc string) {
 	tasks := convertJson()
-	var index int
+	index := -1
 	for i := range len(tasks) {
 		if tasks[i].Id == id {
 			index = i
 		}
 	}
-	if index != 0 {
+	if index != -1 {
 		tasks[index].Desc = desc
 		writeJson(tasks)
-		fmt.Printf("Task has been updated (ID: %v)\n", id)
+		fmt.Printf("Task (ID: %v) has been updated\n", id)
+	} else {
+		fmt.Printf("There is no task with ID: %v\n", id)
+	}
+}
+
+func Delete(id int) {
+	tasks := convertJson()
+	index := -1
+	for i := range len(tasks) {
+		if tasks[i].Id == id {
+			index = i
+		}
+	}
+	if index != -1 {
+		tasks[index] = tasks[len(tasks) - 1]
+		tasks = tasks[:len(tasks) - 1]
+		writeJson(tasks)
+		fmt.Printf("Task (ID: %v) has been deleted\n", id)
 	} else {
 		fmt.Printf("There is no task with ID: %v\n", id)
 	}
