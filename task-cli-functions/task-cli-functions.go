@@ -100,3 +100,20 @@ func UpdateStatus(id int, status string) {
 		fmt.Printf("There is no task with ID: %v\n", id)
 	}
 }
+
+func List(fil string) {
+	tasks := convertJson()
+	if fil == "" {
+		fmt.Println("All Tasks")
+		for i := range len(tasks) {
+			fmt.Printf("Task: %s (ID: %d)\n", tasks[i].Desc, tasks[i].Id)
+		}
+	} else {
+		fmt.Println(fil, "Tasks")
+		for i := range len(tasks) {
+			if tasks[i].Status == fil {
+				fmt.Printf("Task : %s (ID: %d)\n", tasks[i].Desc, tasks[i].Id)
+			}
+		}
+	}
+} 
